@@ -14,6 +14,9 @@ create index if not exists scores_level_time on public.scores (level, time_ms);
 
 alter table public.scores enable row level security;
 
+-- Droits du rôle public (les nouveaux projets Supabase ne les donnent plus automatiquement)
+grant select, insert on public.scores to anon;
+
 drop policy if exists "lecture publique" on public.scores;
 create policy "lecture publique" on public.scores
   for select to anon using (true);
